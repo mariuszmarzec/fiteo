@@ -1,0 +1,21 @@
+# Agent instructions
+
+## Project documentation
+- Start with [docs/README.md](docs/README.md) before changing API behavior,
+  database schema, deployment, or MCP integration.
+- Keep API references, migrations, and operational instructions synchronized
+  with implementation in the same change.
+- Treat generated OpenAPI/Swagger output as generated: change its source and
+  generation workflow rather than hand-editing generated output.
+- Never commit database credentials or local `local.properties`.
+
+## Soft documentation sync
+For every change, check whether public API contracts, schemas, database
+migrations, configuration, runtime behavior, or developer workflows are
+affected. Update the relevant existing document when needed. Behavior-neutral
+refactors do not require doc churn; state why no docs update was needed.
+Prefer existing OpenAPI and MCP documentation as the source of truth.
+Do not invent unverified behavior.
+
+Before finishing, report tests/verification and documentation paths changed
+(or why no update was required).
