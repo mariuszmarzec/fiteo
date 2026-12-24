@@ -56,9 +56,11 @@ val openapiServerUrl = configurationProperties.getProperty("openapi.server.url",
 val projectPackageName = "com.marzec.fiteo"
 
 repositories {
+    // Kotlin wrappers and kotlinx-html are available from Maven Central.
+    // Do not add the retired JetBrains Space Maven endpoints here: Gradle
+    // also resolves the Kotlin/JS Node distribution through this repository
+    // list, and a DNS failure on the retired host prevents fallback resolution.
     jcenter()
-    maven("https://maven.pkg.jetbrains.space/kotlin/p/kotlin/kotlin-js-wrappers") // react, styled, ...
-    maven("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven") // react, styled, ...
     mavenCentral()
 }
 group = projectPackageName
